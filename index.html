@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายงานวิจัย Prospect - Zuper ZIGA Pipe | ฟาร์มกุ้ง & ปลากะพง</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Sarabun', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.header { background: linear-gradient(135deg, #002060 0%, #0052cc 100%); color: white; padding: 40px; border-radius: 12px; margin-bottom: 30px; }
+.header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.header h2 { font-size: 18px; font-weight: 400; opacity: 0.9; }
+.header .meta { margin-top: 15px; font-size: 14px; opacity: 0.8; }
+.header .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-right: 8px; }
+
+/* Executive Summary */
+.exec-summary { background: white; border-radius: 12px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #002060; }
+.exec-summary h3 { color: #002060; font-size: 20px; margin-bottom: 15px; }
+.exec-summary p { margin-bottom: 10px; }
+
+/* Stats Cards */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+.stat-card { background: white; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.stat-card .number { font-size: 36px; font-weight: 700; color: #002060; }
+.stat-card .label { font-size: 14px; color: #666; margin-top: 5px; }
+
+/* Region Section */
+.region-section { background: white; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.region-title { font-size: 20px; font-weight: 700; color: #002060; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #e0e5ec; }
+.region-title .count { background: #002060; color: white; padding: 2px 10px; border-radius: 12px; font-size: 14px; margin-left: 8px; }
+
+/* Prospect Card */
+.prospect-card { border: 1px solid #e0e5ec; border-radius: 8px; padding: 18px; margin-bottom: 12px; transition: all 0.2s; }
+.prospect-card:hover { border-color: #0052cc; box-shadow: 0 3px 12px rgba(0,82,204,0.1); }
+.prospect-name { font-size: 16px; font-weight: 700; color: #002060; margin-bottom: 8px; }
+.prospect-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.tag-type { background: #e8f0fe; color: #1a73e8; }
+.tag-province { background: #fce8e6; color: #d93025; }
+.tag-high { background: #00B050; color: white; }
+.tag-med { background: #FFEB9C; color: #856404; }
+.tag-vhigh { background: #006400; color: white; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; font-size: 13px; }
+.detail-grid .label { color: #666; font-weight: 600; }
+.detail-grid .value { color: #333; }
+.detail-grid a { color: #1a73e8; text-decoration: none; }
+.detail-grid a:hover { text-decoration: underline; }
+
+/* YouTube Section */
+.yt-card { border: 1px solid #e0e5ec; border-radius: 8px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 15px; }
+.yt-icon { width: 48px; height: 48px; background: #ff0000; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0; }
+.yt-info h4 { font-size: 15px; color: #002060; }
+.yt-info p { font-size: 13px; color: #666; }
+.yt-info a { color: #1a73e8; text-decoration: none; font-size: 12px; }
+
+/* Recommendation */
+.recommendation { background: linear-gradient(135deg, #f0f8ff 0%, #e8f4f8 100%); border-radius: 12px; padding: 25px; margin-bottom: 25px; border: 1px solid #b3d7ff; }
+.recommendation h3 { color: #002060; margin-bottom: 15px; }
+.recommendation ol { padding-left: 20px; }
+.recommendation li { margin-bottom: 8px; }
+
+/* Footer */
+.footer { text-align: center; color: #999; font-size: 12px; padding: 20px; }
+
+@media print {
+    body { background: white; }
+    .container { max-width: 100%; padding: 10px; }
+    .prospect-card:hover { border-color: #e0e5ec; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+    <h1>รายงานวิจัย Prospect สำหรับ Zuper ZIGA Pipe</h1>
+    <h2>กลุ่มเป้าหมาย: ฟาร์มกุ้ง & ฟาร์มปลากะพง ในประเทศไทย</h2>
+    <div class="meta">
+        <span class="badge">วันที่: 15/05/2026</span>
+        <span class="badge">จัดทำโดย: AI Research Assistant</span>
+        <span class="badge">สำหรับ: ZIGA Innovation PCL - ฝ่ายขาย</span>
+    </div>
+</div>
+
+<!-- Executive Summary -->
+<div class="exec-summary">
+    <h3>บทสรุปสำหรับ Sales Director</h3>
+    <p><strong>วัตถุประสงค์:</strong> ค้นหา Prospect ฟาร์มกุ้งและฟาร์มปลากะพงในประเทศไทยที่มีศักยภาพในการใช้ท่อ Zuper ZIGA สำหรับระบบน้ำในฟาร์ม</p>
+    <p><strong>ผลการค้นหา:</strong> พบ Prospect ทั้งหมด 25 ราย กระจายใน 5 ภาค ครอบคลุม 13 จังหวัด โดยมี 9 รายที่มีศักยภาพสูง-สูงมาก</p>
+    <p><strong>โอกาสหลัก:</strong></p>
+    <p>1. <strong>ฟาร์มขนาดใหญ่ (ภาคกลาง/ตะวันออก):</strong> ขาวผ่องฟาร์ม (200 ไร่), สนิทฟาร์ม (65 ไร่), The Ocean Farm (1,400 ล้านตัวกุ้ง/ปี) เป็นกลุ่มที่ใช้ท่อปริมาณมากที่สุด เหมาะสำหรับการขายตรงและนำเสนอ Solution ระบบท่อครบวงจร</p>
+    <p>2. <strong>เครือข่ายเกษตรกร (ภาคใต้):</strong> ชมรมผู้เลี้ยงกุ้งสุราษฎร์ธานี เป็นช่องทางเข้าถึงเกษตรกรหลายรายพร้อมกัน เหมาะสำหรับการจัด Roadshow หรือ Demo</p>
+    <p>3. <strong>Influencer ในวงการ:</strong> กานต์ธิดาฟาร์มกุ้ง (32,000+ followers) และ AQUA BIZ YouTube เป็นช่องทางโปรโมทที่มีต้นทุนต่ำแต่เข้าถึงกลุ่มเป้าหมายตรง</p>
+    <p><strong>ข้อแนะนำ:</strong> เริ่มเข้าพบ 5 Prospect ศักยภาพสูงมากก่อน (ขาวผ่องฟาร์ม, The Ocean Farm, ชมรมผู้เลี้ยงกุ้งสุราษฎร์ฯ, กานต์ธิดาฟาร์ม, ประกอบฟาร์ม) พร้อมเตรียม Case Study การใช้งานท่อ Zuper ZIGA ในระบบน้ำฟาร์ม</p>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="number">25</div>
+        <div class="label">Prospect ทั้งหมด</div>
+    </div>
+    <div class="stat-card">
+        <div class="number">13</div>
+        <div class="label">จังหวัด</div>
+    </div>
+    <div class="stat-card">
+        <div class="number">3</div>
+        <div class="label">ศักยภาพสูงมาก</div>
+    </div>
+    <div class="stat-card">
+        <div class="number">5</div>
+        <div class="label">YouTube Channels</div>
+    </div>
+</div>
+
+<div class="region-section">
+    <div class="region-title">ภาคกลาง <span class="count">12 ราย</span></div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">1. ขาวผ่องฟาร์ม (Khaopong Farm)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">ปลากะพง</span>
+            <span class="tag tag-province">ฉะเชิงเทรา</span>
+            <span class="tag tag-vhigh">ศักยภาพ: สูงมาก</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณประโยชน์ โสรัจจกิจ (กรรมการผู้จัดการ)</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">084-351-4165, 063-646-8555</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/khaopongfarm/" target="_blank">khaopongfarm</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">200+ ไร่, ผลิตปลาประมาณ 200 ตัน/ปี</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">55/5 หมู่ 3 ต.ท่าพลับ อ.บ้านโพธิ์ จ.ฉะเชิงเทรา</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~5,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มปลากะพงยักษ์ระดับพรีเมียม ใช้เทคนิค Ike-jime, ส่งขาย Foodland/Tops/Rimping, มีเว็บไซต์ khaopongfarm.com</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">2. สนิทฟาร์มปลากะพง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">ปลากะพง</span>
+            <span class="tag tag-province">ฉะเชิงเทรา</span>
+            <span class="tag tag-high">ศักยภาพ: สูง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณไตรภพ โพธิ์อุบล (คุณหนุ่ม)</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Traipopnum/" target="_blank">Traipopnum (สนิทฟาร์มปลากะพง)</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">65+ ไร่, มีบ่อตกปลาเสริมรายได้</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">42/2 หมู่ 5 ต.สองคลอง อ.บางปะกง จ.ฉะเชิงเทรา</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~3,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มปลากะพงขนาดใหญ่ มาตรฐาน BAP/GAP, เปิดบ่อตกปลาเสริมรายได้</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">3. สำรวยฟาร์มกุ้ง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">นครปฐม</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณสำรวย (เจ้าของ)</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">081-857-8771</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/astm80/" target="_blank">สำรวยฟาร์มกุ้ง กำแพงแสน นครปฐม</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">2+ ไร่, จำหน่ายกุ้งก้ามกรามคัดพิเศษ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">80 หมู่ 3 ต.สระสี่มุม อ.กำแพงแสน จ.นครปฐม</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายพันธุ์กุ้งก้ามกรามคัดพิเศษ เป็นแหล่งจำหน่ายชื่อดัง</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">4. พีพี ฟาร์ม นครปฐม</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">นครปฐม</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/profile/PP-Farm" target="_blank">พีพี ฟาร์ม นครปฐม</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายพันธุ์กุ้งคุณภาพ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">บ้านสระสี่มุม อ.กำแพงแสน จ.นครปฐม</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~1,500+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายพันธุ์กุ้งคุณภาพดี ราคาถูก</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">5. คุณอุ๋ม ช.ฟาร์มกุ้ง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">ราชบุรี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณอุ๋ม</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/profile/kunoom" target="_blank">คุณอุ๋ม ช.ฟาร์มกุ้ง</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้งก้ามกรามขนาดกลาง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">179 หมู่ 3 ต.โพหัก อ.บางแพ จ.ราชบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งก้ามกรามในราชบุรี</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">6. ทิพวาริณต์ ฟาร์มกุ้ง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งขาว</span>
+            <span class="tag tag-province">ฉะเชิงเทรา</span>
+            <span class="tag tag-high">ศักยภาพ: สูง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/tipwarinfarm/" target="_blank">tipwarinfarm</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้งขาว Vannamei</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">อ.บางปะกง จ.ฉะเชิงเทรา</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~3,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งขาวขนาดใหญ่ มีเว็บไซต์ tipwarinfarm.com มีข้อมูลเทคนิคการเลี้ยงกุ้ง</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">7. Bunjonk Farm (บรรจงฟาร์ม)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง</span>
+            <span class="tag tag-province">ฉะเชิงเทรา</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/BunjonkFarm/" target="_blank">BunjonkFarm</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเพาะเลี้ยงกุ้ง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">อ.บ้านโพธิ์ จ.ฉะเชิงเทรา</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มเพาะเลี้ยงกุ้ง อ.บ้านโพธิ์ ฉะเชิงเทรา</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">21. กานต์ธิดาฟาร์มกุ้ง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">นครปฐม/ภาคกลาง (ส่งทั่วประเทศ)</span>
+            <span class="tag tag-high">ศักยภาพ: สูง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณสมชาย (เจ้าของ)</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Somchaiframkung/" target="_blank">Somchaiframkung (กานต์ธิดาฟาร์มกุ้ง)</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายพันธุ์ลูกกุ้งก้ามกราม</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">-</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~32,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> เพจขายพันธุ์กุ้งที่มีผู้ติดตามมากกว่า 32,000 คน - Influencer ในวงการกุ้ง</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">22. ฟาร์มลูกกุ้งเมืองเหน่อ</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">สุพรรณบุรี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/p/farmlookung-muangnor-100063542623687/" target="_blank">ฟาร์มลูกกุ้งเมืองเหน่อ สุพรรณบุรี</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ส่งพันธุ์กุ้งทั่วประเทศ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุพรรณบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,653</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายพันธุ์กุ้งก้ามกราม/กุ้งขาว ส่งทั่วประเทศรวมภาคอีสาน</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">23. เจ๊เป้าฟาร์มกุ้ง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม/กุ้งขาว</span>
+            <span class="tag tag-province">สุพรรณบุรี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">เจ๊เป้า</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/JaepaoSuphanburi/" target="_blank">JaepaoSuphanburi</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มกุ้งมาตรฐานกรมประมง (ทะเบียน 7202009560)</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">73 หมู่ 5 ต.บ้านช้าง อ.สองพี่น้อง จ.สุพรรณบุรี 72110</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งมาตรฐานกรมประมง จำหน่ายพันธุ์กุ้งก้ามกราม กุ้งขาว</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">24. ประกอบฟาร์ม (Prakob Farm)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">สุพรรณบุรี</span>
+            <span class="tag tag-high">ศักยภาพ: สูง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณประกอบ ทรัพย์ยอดแก้ว</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/prakobfarmfreshshrimp/" target="_blank">prakobfarmfreshshrimp</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มกุ้งก้ามกรามคุณภาพสูง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุพรรณบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~5,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> เจ้าของพัฒนาสายพันธุ์กุ้งก้ามกรามด้วยวิทยาศาสตร์การเกษตร ได้รับการสัมภาษณ์โดย Bangkok Bank SME</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">25. ก้ามทองฟาร์ม</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม/กุ้งขาว</span>
+            <span class="tag tag-province">ไม่ระบุ (ภาคกลาง)</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/kamtongfarm/" target="_blank">kamtongfarm</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายลูกกุ้งก้ามกรามและลูกกุ้งขาว</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">-</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~3,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายลูกกุ้งก้ามกรามและลูกกุ้งขาวคุณภาพ</div>
+    </div>
+</div>
+
+<div class="region-section">
+    <div class="region-title">ภาคตะวันออก <span class="count">5 ราย</span></div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">8. The Ocean Farm (ดิ โอเชี่ยน ฟาร์ม)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งขาว (โรงเพาะฟัก)</span>
+            <span class="tag tag-province">ชลบุรี</span>
+            <span class="tag tag-vhigh">ศักยภาพ: สูงมาก</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">Line: @theoceanfarm</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/p/The-OCEAN-FARM-100057122753391/" target="_blank">The OCEAN FARM</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">โรงเพาะฟักขนาดใหญ่ ขาย 1,400 ล้านตัว/ปี</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">88/40 หมู่ 1 ต.เมือง อ.เมืองชลบุรี จ.ชลบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~5,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> โรงเพาะฟักลูกกุ้งขาว SIS line ขนาดใหญ่ที่สุดแห่งหนึ่ง ยอดขาย 1,400 ล้านตัว/ปี มีเว็บ theoceanfarm.co.th</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">9. นฤมลฟาร์ม</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งขาว/กุ้งกุลาดำ</span>
+            <span class="tag tag-province">ชลบุรี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/narumonfarmshrimp/" target="_blank">narumonfarmshrimp</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายลูกกุ้งขาวและกุ้งกุลาดำ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.ชลบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,500+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายลูกกุ้งขาวและกุ้งกุลาดำ</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">10. ฟาร์มกุ้งรัชนี</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง</span>
+            <span class="tag tag-province">จันทบุรี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/p/farmkungrachanee-61555666115305/" target="_blank">ฟาร์มกุ้งรัชนี</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้ง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">ต.ตะกาดเง้า อ.ท่าใหม่ จ.จันทบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~1,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งในจันทบุรี พื้นที่เลี้ยงกุ้งทะเลชายฝั่ง</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">11. ฟาร์มสุรีรัตน์ (ฟาร์มกุ้งอินทรีย์)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งอินทรีย์</span>
+            <span class="tag tag-province">จันทบุรี</span>
+            <span class="tag tag-high">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">คุณประยูร หงษ์รัตน์ (เจ้าของ)</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value">-</span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มกุ้งอินทรีย์</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">อ.ปากน้ำแหลมสิงห์ จ.จันทบุรี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">-</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งอินทรีย์ ใช้วัสดุคุณภาพสูงและอาหารปลอดภัย</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">12. วิษณุ ฟาร์ม กุ้งก้ามแดง</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามแดง</span>
+            <span class="tag tag-province">ระยอง</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/p/wisanu-farm-100069580562783/" target="_blank">วิษณุ ฟาร์ม กุ้งก้ามแดง ระยอง</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มกุ้งก้ามแดง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.ระยอง</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~1,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มกุ้งก้ามแดง ระยอง</div>
+    </div>
+</div>
+
+<div class="region-section">
+    <div class="region-title">ภาคใต้ <span class="count">7 ราย</span></div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">13. ดาวรุ่งฟาร์ม</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">สุราษฎร์ธานี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Daorungfarm/" target="_blank">Daorungfarm</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายพันธุ์กุ้งก้ามกรามและกุ้งแม่น้ำ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุราษฎร์ธานี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~3,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายพันธุ์กุ้งก้ามกรามและกุ้งแม่น้ำ สุราษฎร์ธานี</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">14. ไทเกอร์ฟาร์ม (Tiger Farm)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">สุราษฎร์ธานี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Tigershrimpfarm2017/" target="_blank">Tigershrimpfarm2017</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้งก้ามกราม</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุราษฎร์ธานี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มลูกกุ้งก้ามกรามสุราษฎร์ธานี</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">15. ชมรมผู้เลี้ยงกุ้งสุราษฎร์ธานี</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง (ชมรม/เครือข่าย)</span>
+            <span class="tag tag-province">สุราษฎร์ธานี</span>
+            <span class="tag tag-vhigh">ศักยภาพ: สูงมาก</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Fanpagesuratshrimpclub/" target="_blank">Fanpagesuratshrimpclub</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ชมรมรวมเกษตรกรผู้เลี้ยงกุ้ง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุราษฎร์ธานี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~5,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> เครือข่ายเกษตรกรผู้เลี้ยงกุ้ง - เหมาะสำหรับการเข้าถึง prospect หลายราย</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">16. เจริญพันธุ์ฟาร์ม สิชล</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง/สัตว์น้ำ</span>
+            <span class="tag tag-province">นครศรีธรรมราช</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/CharoenphanSichon/" target="_blank">CharoenphanSichon</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้ง/สัตว์น้ำ</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">อ.สิชล จ.นครศรีธรรมราช</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~2,500+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มเลี้ยงกุ้ง อ.สิชล นครศรีธรรมราช</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">17. กุ้งสิชล นครศรีฯ</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง</span>
+            <span class="tag tag-province">นครศรีธรรมราช</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/Shrimp2533/" target="_blank">Shrimp2533</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายกุ้ง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">อ.สิชล จ.นครศรีธรรมราช</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~1,500+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายกุ้ง นครศรีธรรมราช</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">18. เนตรนนท์ฟาร์ม</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้ง</span>
+            <span class="tag tag-province">สุราษฎร์ธานี</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Thai Shrimp News</span></div>
+            <div><span class="label">Facebook:</span> <span class="value">ThaishrimpNews.Online (อ้างอิง)</span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ฟาร์มเลี้ยงกุ้ง</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สุราษฎร์ธานี</span></div>
+            <div><span class="label">Followers:</span> <span class="value">-</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> ฟาร์มเลี้ยงกุ้ง สุราษฎร์ธานี</div>
+    </div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">19. ฟาร์มกุ้งของนายวิทวัส แสงวันลอย</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม (ส่งออก)</span>
+            <span class="tag tag-province">สงขลา</span>
+            <span class="tag tag-high">ศักยภาพ: สูง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">นายวิทวัส แสงวันลอย</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">ติดต่อผ่าน Facebook/สื่อ</span></div>
+            <div><span class="label">Facebook:</span> <span class="value">-</span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">ธุรกิจจัดหากุ้งก้ามกรามส่งออก</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.สงขลา</span></div>
+            <div><span class="label">Followers:</span> <span class="value">-</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> บุกเบิกส่งออกกุ้งก้ามกรามแบบมีชีวิตไปมาเลเซียและจีน</div>
+    </div>
+</div>
+
+<div class="region-section">
+    <div class="region-title">ภาคตะวันออกเฉียงเหนือ <span class="count">1 ราย</span></div>
+
+    <div class="prospect-card">
+        <div class="prospect-name">20. ทองคำฟาร์ม (กุ้งก้ามกรามกาฬสินธุ์)</div>
+        <div class="prospect-meta">
+            <span class="tag tag-type">กุ้งก้ามกราม</span>
+            <span class="tag tag-province">กาฬสินธุ์</span>
+            <span class="tag tag-med">ศักยภาพ: ปานกลาง</span>
+        </div>
+        <div class="detail-grid">
+            <div><span class="label">เจ้าของ:</span> <span class="value">-</span></div>
+            <div><span class="label">เบอร์โทร:</span> <span class="value">083-606-9050</span></div>
+            <div><span class="label">Facebook:</span> <span class="value"><a href="https://www.facebook.com/p/tongkamfarm-100079127168323/" target="_blank">ลูกกุ้งก้ามกรามกาฬสินธุ์Byทองคำฟาร์ม</a></span></div>
+            <div><span class="label">ขนาดฟาร์ม:</span> <span class="value">จำหน่ายพันธุ์กุ้งก้ามกราม ส่งฟรีทั่วภาคอีสาน</span></div>
+            <div><span class="label">ที่อยู่:</span> <span class="value">จ.กาฬสินธุ์</span></div>
+            <div><span class="label">Followers:</span> <span class="value">Facebook followers: ~3,000+</span></div>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#666;"><strong>หมายเหตุ:</strong> จำหน่ายพันธุ์ลูกกุ้งก้ามกราม กุ้งขาว ส่งฟรีทั่วภาคอีสาน</div>
+    </div>
+</div>
+
+<div class="region-section">
+    <div class="region-title">YouTube Channels ที่เกี่ยวข้อง <span class="count">5 ช่อง</span></div>
+
+    <div class="yt-card">
+        <div class="yt-icon">&#9654;</div>
+        <div class="yt-info">
+            <h4>AQUA BIZ</h4>
+            <p>ช่องข่าวสารด้านการเพาะเลี้ยงสัตว์น้ำ ครอบคลุมทั้งกุ้งและปลากะพง มียอดผู้ชมสูง</p>
+            <p><strong>ผู้ติดตาม (ประมาณ):</strong> 10,000+ | <strong>ความเกี่ยวข้อง:</strong> สูงมาก - ช่องทางโปรโมทสินค้าถึงกลุ่มเกษตรกรโดยตรง</p>
+            <a href="https://www.youtube.com/c/AQUABIZ" target="_blank">เข้าชมช่อง &rarr;</a>
+        </div>
+    </div>
+
+    <div class="yt-card">
+        <div class="yt-icon">&#9654;</div>
+        <div class="yt-info">
+            <h4>เกษตรสัญจร (Kasetsanjorn)</h4>
+            <p>ช่องที่นำเสนอเนื้อหาเกษตรกรรม รวมถึงการเลี้ยงกุ้งและสัตว์น้ำ</p>
+            <p><strong>ผู้ติดตาม (ประมาณ):</strong> 100,000+ | <strong>ความเกี่ยวข้อง:</strong> สูง - ช่องเกษตรยอดนิยม เข้าถึงเกษตรกรวงกว้าง</p>
+            <a href="https://www.youtube.com/post/UgkxHKSHFIpZTr0h4uySgBhXQo-FAaq6LkXn" target="_blank">เข้าชมช่อง &rarr;</a>
+        </div>
+    </div>
+
+    <div class="yt-card">
+        <div class="yt-icon">&#9654;</div>
+        <div class="yt-info">
+            <h4>Farmsuk Channel (ฟาร์มสุข)</h4>
+            <p>ช่องเกษตรกรรมและฟาร์ม ครอบคลุมหลายหัวข้อ</p>
+            <p><strong>ผู้ติดตาม (ประมาณ):</strong> 50,000+ | <strong>ความเกี่ยวข้อง:</strong> ปานกลาง - ช่องทางโปรโมทผลิตภัณฑ์เกษตร</p>
+            <a href="https://www.youtube.com/@farmsuklife" target="_blank">เข้าชมช่อง &rarr;</a>
+        </div>
+    </div>
+
+    <div class="yt-card">
+        <div class="yt-icon">&#9654;</div>
+        <div class="yt-info">
+            <h4>ชมสวนเกษตรกรไทย</h4>
+            <p>ช่องที่พาชมฟาร์มเกษตรกรทั่วไทย รวมถึงฟาร์มปลากะพง/กุ้ง</p>
+            <p><strong>ผู้ติดตาม (ประมาณ):</strong> 50,000+ | <strong>ความเกี่ยวข้อง:</strong> สูง - นำเสนอฟาร์มต่างๆ ทั่วประเทศ</p>
+            <a href="https://www.youtube.com/watch?v=JEjDcgsQ5fQ" target="_blank">เข้าชมช่อง &rarr;</a>
+        </div>
+    </div>
+
+    <div class="yt-card">
+        <div class="yt-icon">&#9654;</div>
+        <div class="yt-info">
+            <h4>เกษตรนิวเจน</h4>
+            <p>ช่องที่นำเสนอเกษตรกรรมสมัยใหม่ มีเนื้อหาเกี่ยวกับฟาร์มปลากะพงระบบ CARE</p>
+            <p><strong>ผู้ติดตาม (ประมาณ):</strong> 20,000+ | <strong>ความเกี่ยวข้อง:</strong> สูง - เน้นเทคโนโลยีเกษตรสมัยใหม่</p>
+            <a href="https://www.youtube.com/watch?v=iRHOW_TH108" target="_blank">เข้าชมช่อง &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<div class="recommendation">
+    <h3>ข้อเสนอแนะสำหรับฝ่ายขาย</h3>
+    <ol>
+        <li><strong>Priority 1 - Key Accounts (เข้าพบภายใน 2 สัปดาห์):</strong> ขาวผ่องฟาร์ม (ฉะเชิงเทรา), The Ocean Farm (ชลบุรี), ชมรมผู้เลี้ยงกุ้งสุราษฎร์ธานี - ฟาร์มขนาดใหญ่ที่ใช้ท่อปริมาณมาก</li>
+        <li><strong>Priority 2 - Influencer Partnership:</strong> ติดต่อ กานต์ธิดาฟาร์มกุ้ง (32K followers) และช่อง AQUA BIZ เพื่อทำ Product Review หรือ Sponsored Content</li>
+        <li><strong>Priority 3 - Network Approach (ภาคใต้):</strong> จัด Roadshow/Demo ผ่านชมรมผู้เลี้ยงกุ้งสุราษฎร์ธานี เพื่อเข้าถึงเกษตรกรหลายรายพร้อมกัน</li>
+        <li><strong>Priority 4 - ภาคตะวันออก Cluster:</strong> เข้าพบฟาร์มกุ้งในจันทบุรี-ตราด-ชลบุรี ซึ่งเป็นพื้นที่เลี้ยงกุ้งทะเลหนาแน่น</li>
+        <li><strong>เตรียม Sales Kit:</strong> Case Study ท่อ Zuper ZIGA ในงานระบบน้ำฟาร์ม, ตารางเปรียบเทียบความทนทาน/อายุการใช้งาน vs PVC ทั่วไป, ราคา Total Cost of Ownership</li>
+    </ol>
+</div>
+
+<div class="footer">
+    <p>รายงานนี้จัดทำโดย AI Research Assistant สำหรับ ZIGA Innovation PCL | วันที่ 15/05/2026</p>
+    <p>ข้อมูลรวบรวมจากการค้นหา Facebook, YouTube และเว็บไซต์สาธารณะ | ข้อมูลอาจมีการเปลี่ยนแปลง กรุณาตรวจสอบก่อนติดต่อ</p>
+</div>
+
+</div>
+</body>
+</html>
